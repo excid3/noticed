@@ -1,5 +1,7 @@
 ### Unreleased
 
+* Bulk `mark_as_*` methods skip notifications already in the requested state, preserving their timestamps and cached views. Passing explicit attributes or using a limit or offset still updates every selected row.
+
 ### 3.2.0
 
 * Add `--parent` option to `rails g noticed:notifier`. Set a default with `config.generators { |g| g.notifier parent: "BaseNotifier" }`

@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 3.3.0
+
 * Bulk `mark_as_*` methods skip notifications already in the requested state, preserving their timestamps and cached views. Passing explicit attributes or using a limit or offset still updates every selected row.
 
 ### 3.2.0
@@ -470,7 +472,6 @@ end
 
 * Callbacks for notification around delivery
 * Callbacks for delivery methods around delivery
-
 
 ### 1.0.0
 

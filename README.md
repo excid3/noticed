@@ -796,7 +796,11 @@ Marking all notifications as read or unread:
 ```ruby
 user.notifications.mark_as_read
 user.notifications.mark_as_unread
+user.notifications.mark_as_read_and_seen
+user.notifications.mark_as_unread_and_unseen
 ```
+
+Bulk methods skip notifications already in the requested state and return the number of rows updated. For example, `mark_as_read_and_seen` updates both timestamps if either is missing. Passing explicit attributes such as `read_at: time`, or calling a bulk method on a relation with a limit or offset, updates every selected row.
 
 #### Instance methods
 

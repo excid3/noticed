@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 3.3.1
+
 * [Bugfix] Store the recipient's `polymorphic_name` as the `recipient_type`, so `has_many :notifications, as: :recipient` finds the notifications of models that override it
 
 ### 3.3.0

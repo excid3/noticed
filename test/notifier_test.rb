@@ -143,6 +143,15 @@ class NotifierTest < ActiveSupport::TestCase
     assert_equal admin, notification.recipient
   end
 
+  test "deliver to a recipient with a custom polymorphic name" do
+    user = users(:one)
+    User.stub :polymorphic_name, "Person" do
+      assert_difference -> { user.notifications.count } do
+        ReceiptNotifier.deliver(user)
+      end
+    end
+  end
+
   test "creates jobs for deliveries" do
     # Delivering a notification creates records
     assert_enqueued_jobs 1, only: Noticed::EventJob do

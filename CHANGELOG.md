@@ -1,5 +1,7 @@
 ### Unreleased
 
+* [Bugfix] Store the recipient's `polymorphic_name` as the `recipient_type`, so `has_many :notifications, as: :recipient` finds the notifications of models that override it
+
 ### 3.3.0
 
 * Bulk `mark_as_*` methods skip notifications already in the requested state, preserving their timestamps and cached views. Passing explicit attributes or using a limit or offset still updates every selected row.

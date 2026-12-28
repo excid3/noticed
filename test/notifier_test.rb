@@ -3,6 +3,13 @@ require "test_helper"
 class NotifierTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
 
+  class Person < ApplicationRecord
+    self.table_name = "users"
+    has_many :notifications, as: :recipient, class_name: "Noticed::Notification"
+
+    def self.polymorphic_name = "Person"
+  end
+
   class RecipientsBlock < Noticed::Event
     recipients do
       params.fetch(:recipients)
@@ -144,11 +151,9 @@ class NotifierTest < ActiveSupport::TestCase
   end
 
   test "deliver to a recipient with a custom polymorphic name" do
-    user = users(:one)
-    User.stub :polymorphic_name, "Person" do
-      assert_difference -> { user.notifications.count } do
-        ReceiptNotifier.deliver(user)
-      end
+    person = Person.find(users(:one).id)
+    assert_difference -> { person.notifications.count } do
+      ReceiptNotifier.deliver(person)
     end
   end
 

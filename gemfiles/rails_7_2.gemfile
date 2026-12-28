@@ -10,7 +10,7 @@ gem "webmock"
 gem "apnotic", "~> 1.7"
 gem "googleauth", "~> 1.1"
 gem "minitest", "< 6.0"
-gem "rails", "~> 7.2.0"
+gem "rails", "~> 7.2.4"
 gem "trilogy"
 
 gemspec path: "../"
